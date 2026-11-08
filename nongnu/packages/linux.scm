@@ -207,9 +207,11 @@ on hardware which requires nonfree software to function."))))
 (define-public linux-6.1
   (corrupt-linux linux-libre-6.1))
 
-(define-public linux linux-7.3)
-;; linux-lts points to the *newest* released long-term support version.
-(define-public linux-lts linux-6.18)
+(define-public linux
+  (corrupt-linux linux-libre))
+
+(define-public linux-lts
+  (corrupt-linux linux-libre-lts))
 
 (define-public linux-arm64-generic
   (corrupt-linux linux-libre-arm64-generic #:name "linux-arm64-generic"))
