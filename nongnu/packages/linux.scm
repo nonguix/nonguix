@@ -189,24 +189,6 @@ some freedo package or an output of package-version procedure."
        "The unmodified Linux kernel, including nonfree blobs, for running Guix System
 on hardware which requires nonfree software to function."))))
 
-(define-public linux-7.3
-  (corrupt-linux linux-libre-7.3))
-
-(define-public linux-7.2
-  (corrupt-linux linux-libre-7.2))
-
-(define-public linux-6.18
-  (corrupt-linux linux-libre-6.18))
-
-(define-public linux-6.12
-  (corrupt-linux linux-libre-6.12))
-
-(define-public linux-6.6
-  (corrupt-linux linux-libre-6.6))
-
-(define-public linux-6.1
-  (corrupt-linux linux-libre-6.1))
-
 (define-public linux
   (corrupt-linux linux-libre))
 
@@ -215,6 +197,24 @@ on hardware which requires nonfree software to function."))))
 
 (define-public linux-arm64-generic
   (corrupt-linux linux-libre-arm64-generic #:name "linux-arm64-generic"))
+
+(define-syntax define-linux
+  (lambda (stx)
+    (syntax-case stx ()
+      ((_ name base)
+       (if (false-if-exception
+            (module-ref
+             (resolve-interface '(gnu packages linux))
+             (syntax->datum #'base)))
+           #'(define-public name (corrupt-linux base))
+           #'(define-deprecated-package name "linux" linux-lts))))))
+
+(define-linux linux-7.3  linux-libre-7.3)
+(define-linux linux-7.2  linux-libre-7.2)
+(define-linux linux-6.18 linux-libre-6.18)
+(define-linux linux-6.12 linux-libre-6.12)
+(define-linux linux-6.6  linux-libre-6.6)
+(define-linux linux-6.1  linux-libre-6.1)
 
 
 ;;;

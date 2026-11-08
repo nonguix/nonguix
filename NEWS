@@ -5,6 +5,21 @@
 # Copyright © 2026 Hilton Chain <hako@ultrarare.space>
 #+TITLE: NEWS about user visible changes of nonguix
 
+* 2026-11
+*** Linux: Upstream removal of versioned kernel packages no longer breaks `guix pull'
+Versioned Linux kernel packages are now defined using a =define-linux= macro
+internally, for example:
+
+#+begin_src scheme
+  (define-linux linux-7.3 linux-libre-7.3)
+#+end_src
+
+When =linux-libre-7.3= is available in current Guix, =linux-7.3= will be defined
+based on its definition.  Otherwise =linux-7.3= will fall back as an alias of
+=linux-lts=, a deprecation warning will be printed when the variable is used.
+
+This will make Nonguix compatible with more Guix revisions.
+
 * 2026-10
 *** `with-transformation' renamed to `with-transformation/nonguix'
 Guix has implemented a monadic =with-transformation= interface in
