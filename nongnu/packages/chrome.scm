@@ -76,7 +76,7 @@
                   ;; This allows us to override CHROME_WRAPPER later.
                   (substitute* (string-append opt "/google/" #$appname "/google-" #$appname)
                     (("CHROME_WRAPPER") "WRAPPER"))
-                  (substitute* (string-append usr/share "/applications/google-" #$appname ".desktop")
+                  (substitute* (find-files (string-append usr/share "/applications") "\\.desktop$")
                     (("^Exec=[^ ]*")  (string-append "Exec=" exe))
                     (("^Exec=[^ ]*$") (string-append "Exec=" exe "\n")))
                   (substitute* (string-append usr/share "/gnome-control-center/default-apps/google-" #$appname ".xml")
