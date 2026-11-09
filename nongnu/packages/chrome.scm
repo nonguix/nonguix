@@ -32,10 +32,10 @@
 
 (define-public (make-google-chrome repo)
   "Build phases and metadata for Google Chrome packages."
-  (let* ((name (string-append "google-chrome-" repo))
-         (appname (if (string=? repo "stable")
-                      "chrome"
-                      (string-replace-substring name "google-" ""))))
+  (let ((appname (string-append "chrome"
+                                (if (string=? repo "stable")
+                                    ""
+                                    (string-append "-" repo)))))
     (package
       (name #f)
       (version #f)
