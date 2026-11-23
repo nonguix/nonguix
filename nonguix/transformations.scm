@@ -12,6 +12,7 @@
   #:use-module (guix i18n)
   #:use-module (guix packages)
   #:use-module (guix utils)
+  #:use-module (nonguix channels)
   #:use-module (guix build-system trivial)
   #:use-module (gnu system)
   #:use-module (nongnu system linux-initrd)
@@ -42,24 +43,6 @@ into the default Guix.
 
 FIXME: GUIX-SOURCE? is disabled by default due to performance issue."
 
-  (define %nonguix-signing-key
-    (plain-file "nonguix.pub" "
-(public-key
- (ecc
-  (curve Ed25519)
-  (q #C1FD53E5D4CE971933EC50C9F307AE2171A2D3B52C804642A7A35F84F3A4EA98#)))"))
-
-  (define %nonguix-channel
-    (channel
-      (name 'nonguix)
-      (url "https://gitlab.com/nonguix/nonguix")
-      ;; Enable signature verification:
-      (introduction
-       (make-channel-introduction
-        "897c1a470da759236cc11798f4e0a5f7d4d59fbc"
-        (openpgp-fingerprint
-         "2A39 3FFF 68F4 EF7A 3D29  12AF 6F51 20A0 22FB B2D5")))))
-
   (lambda (os)
     (operating-system
       (inherit os)
@@ -72,21 +55,21 @@ FIXME: GUIX-SOURCE? is disabled by default due to performance issue."
                       (let ((configured-channels
                              (guix-configuration-channels config)))
                         (if channel?
-                            (cons %nonguix-channel
-                                  (or configured-channels %default-channels))
+                            (append %nonguix-channels
+                                    (or configured-channels %default-channels))
                             configured-channels)))
                      (guix
                       (if guix-source?
                           (guix-for-channels channels)
                           (guix-configuration-guix config)))
                      (authorized-keys
-                      (cons %nonguix-signing-key
-                            (guix-configuration-authorized-keys config)))
+                      (append %nonguix-keys
+                              (guix-configuration-authorized-keys config)))
                      (substitute-urls
                       (delete-duplicates
                        `(,@(guix-configuration-substitute-urls config)
                          ,@(if substitutes?
-                               '("https://substitutes.nonguix.org")
+                               %nonguix-substitute-urls
                                '())))))))))))
 
 (define* (nonguix-transformation-linux #:key (linux linux)

@@ -9,7 +9,8 @@
 (eval-when (eval load compile)
   (begin
     (define %public-modules
-      '((nonguix transformations)
+      '((nonguix channels)
+        (nonguix transformations)
         (nongnu packages linux)
         (nongnu system linux-initrd)))
 

@@ -2,34 +2,52 @@
 ;;; Copyright © 2019 Alex Griffin <a@ajgrf.com>
 ;;; Copyright © 2019 Pierre Neidhardt <mail@ambrevar.xyz>
 ;;; Copyright © 2022 Jonathan Brielmaier <jonathan.brielmaier@web.de>
-;;; Copyright © 2024, 2025 Hilton Chain <hako@ultrarare.space>
+;;; Copyright © 2024-2026 Hilton Chain <hako@ultrarare.space>
 
 ;; Generate a bootable image (e.g. for USB sticks, etc.) with:
 ;; $ guix system image --image-type=iso9660 nongnu/system/install.scm
 
 (define-module (nongnu system install)
-  #:use-module (nonguix transformations)
+  #:use-module (guix channels)
+  #:use-module (nonguix channels)
+  #:use-module (gnu system)
+  #:use-module (gnu system install)
+  #:use-module (gnu services)
+  #:use-module (gnu services base)
   #:use-module (gnu packages curl)
+  #:use-module (gnu packages package-management)
   #:use-module (gnu packages version-control)
   #:use-module (gnu packages vim)
   #:use-module (gnu packages zile)
-  #:use-module (gnu system)
-  #:use-module (gnu system install)
-  #:use-module (gnu system linux-initrd)
+  #:use-module (nongnu packages linux)
   #:export (installation-os-nonfree))
 
 (define installation-os-nonfree
-  ((compose (nonguix-transformation-guix #:guix-source? #t)
-            ;; FIXME: ‘microcode-initrd’ results in unbootable live system.
-            (nonguix-transformation-linux #:initrd base-initrd))
-   (operating-system
-     (inherit installation-os)
-     (packages
-      (append
-       (list curl
-             git
-             neovim
-             zile)
-       (operating-system-packages installation-os))))))
+  (operating-system
+    (inherit installation-os)
+    (kernel linux)
+    (firmware
+     (append (list linux-firmware)
+             (operating-system-firmware installation-os)))
+    (packages
+     (append (list curl git neovim zile)
+             (operating-system-packages installation-os)))
+    (services
+     (append (list (simple-service 'nonguix-setup guix-service-type
+                     (guix-extension
+                       (channels %nonguix-channels)
+                       (authorized-keys %nonguix-keys)
+                       ;; NOTE: `cache-cdn' is experimental, for now use it by
+                       ;; default for the installation image only.
+                       (substitute-urls (list "https://cache-cdn.guix.moe")))))
+             (modify-services (operating-system-user-services installation-os)
+               (guix-service-type
+                config => (guix-configuration
+                            (inherit config)
+                            ;; NOTE: `guix-for-channels' is very slow, use it
+                            ;; for the installation image only.
+                            (guix (guix-for-channels
+                                   (append %default-channels
+                                           %nonguix-channels))))))))))
 
 installation-os-nonfree
