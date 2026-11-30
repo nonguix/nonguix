@@ -186,7 +186,7 @@
   (package
     (inherit (make-google-chrome "unstable"))
     (name "google-chrome-unstable")
-    (version "159.0.8144.0-1")
+    (version "160.0.8171.0-1")
     (source
      (origin
        (method url-fetch)
@@ -194,7 +194,7 @@
              "https://dl.google.com/linux/chrome/deb/pool/main/g/" name "/"
              name "_" version "_amd64.deb"))
        (sha256
-        (base32 "1yn00fwr0k7qkvkx2wjnqfwrazdy1yyd78jjz4sh3rm2jkjjjcyv"))))))
+        (base32 "1iaadkk6n451k1iahj10xa2p9p318hkq79fz6jvw4x10gy0p6gbg"))))))
 
 (define-public google-chrome-canary
   (package
