@@ -200,7 +200,7 @@
   (package
     (inherit (make-google-chrome "canary"))
     (name "google-chrome-canary")
-    (version "160.0.8155.0-1")
+    (version "160.0.8192.0-1")
     (source
      (origin
        (method url-fetch)
@@ -208,4 +208,4 @@
              "https://dl.google.com/linux/chrome/deb/pool/main/g/" name "/"
              name "_" version "_amd64.deb"))
        (sha256
-        (base32 "07f9yyqd5v9jlid9kaz7vyi2006dh76vs8p1cfppg2qn2j8ipr8p"))))))
+        (base32 "0l5b3l3id61gmn8rq2y32cr2ggd7k2j3w3l6v69isxdx505b71lb"))))))
