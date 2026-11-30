@@ -172,7 +172,7 @@
   (package
     (inherit (make-google-chrome "beta"))
     (name "google-chrome-beta")
-    (version "158.0.8127.18-1")
+    (version "159.0.8154.33-1")
     (source
      (origin
        (method url-fetch)
@@ -180,7 +180,7 @@
              "https://dl.google.com/linux/chrome/deb/pool/main/g/" name "/"
              name "_" version "_amd64.deb"))
        (sha256
-        (base32 "0s2y6j511sj30m8l9mpjfqviinsw3saw4vccnb8kil1lkkr4l726"))))))
+        (base32 "1bhbbbla2rssbwi31zybj2y2vsd9d381b4bbk3kay47m8p59midz"))))))
 
 (define-public google-chrome-unstable
   (package
