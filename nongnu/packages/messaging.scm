@@ -93,7 +93,7 @@ its core.")
 (define-public signal-desktop
   (package
     (name "signal-desktop")
-    (version "8.36.0")
+    (version "8.37.0")
     (source
      (origin
        (method url-fetch)
@@ -102,7 +102,7 @@ its core.")
          "https://updates.signal.org/desktop/apt/pool/s/" name "/" name "_" version
          "_amd64.deb"))
        (sha256
-        (base32 "052aka2vbf39xryd3xhsr6g58xqwzznas7wfqvxp09w7skh1yf25"))))
+        (base32 "14wy9jclhdjaqx67nmjkkx4i9yxjcx35n6hrwg2yykksvyx3ny58"))))
     (supported-systems '("x86_64-linux"))
     (build-system chromium-binary-build-system)
     (arguments
