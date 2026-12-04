@@ -206,7 +206,11 @@ on hardware which requires nonfree software to function."))))
             (module-ref
              (resolve-interface '(gnu packages linux))
              (syntax->datum #'base)))
-           #'(define-public name (corrupt-linux base))
+           #'(define-public name
+               (cond
+                ((eq? base linux-libre) linux)
+                ((eq? base linux-libre-lts) linux-lts)
+                (else (corrupt-linux base))))
            #'(define-deprecated-package name "linux" linux-lts))))))
 
 (define-linux linux-7.3  linux-libre-7.3)
