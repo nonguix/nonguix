@@ -1523,7 +1523,7 @@ driver:
 (define-public intel-microcode
   (package
     (name "intel-microcode")
-    (version "20250512")
+    (version "20261110")
     (source
      (origin
        (method git-fetch)
@@ -1534,7 +1534,7 @@ driver:
              (commit (string-append "microcode-" version))))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "0da4aj0hpj6xn9vfb0k7mznndv53ihbv3mhjz71skwmy1vbibay5"))))
+        (base32 "1dhb4xmllq17jk05r904fvffcsaszg46kq22v2dr9m4p0d9zfiwq"))))
     (build-system copy-build-system)
     (arguments
      (list #:install-plan
