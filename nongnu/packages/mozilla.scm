@@ -527,20 +527,20 @@ Release (ESR) version.")
 
 ;; Update this id with every firefox update to its release date.
 ;; It's used for cache validation and therefore can lead to strange bugs.
-(define %firefox-build-id "20261201151724")
+(define %firefox-build-id "20261208033824")
 
 (define-public firefox
   (package
     (inherit firefox-esr)
     (name "firefox")
-    (version "161.0.1")
+    (version "162.0")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://archive.mozilla.org/pub/firefox/releases/"
                            version "/source/firefox-" version ".source.tar.xz"))
        (sha256
-        (base32 "0rvrjj4pd7bax435xzp7r078q5s15d1gshw9pa3rhpaaqd8x91vb"))
+        (base32 "0dfnfhq6r4ndws3k6q1rgw50zlci5d5cgwmdlwsxy5wm404sllx1"))
        (patches
         (nongnu-patches
          "firefox-add-store-to-rdd-allowlist.patch"
@@ -550,7 +550,10 @@ Release (ESR) version.")
        ;; XXX: 75 Mo (800+ Mo uncompressed) of unused tests.
        ;; Removing it makes it possible to compile on some systems.
        (modules '((guix build utils)))
-       (snippet #~(delete-file-recursively "testing/web-platform"))))
+       (snippet #~(begin
+                    (substitute* "testing/moz.build"
+                      (("    \"web-platform/python.toml\",") ""))
+                    (delete-file-recursively "testing/web-platform")))))
     (arguments
      (substitute-keyword-arguments arguments
        ((#:phases phases)
