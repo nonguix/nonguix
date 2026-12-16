@@ -147,12 +147,12 @@ The inputs are optional when the file is an executable."
   (invoke "ar" "x" deb-file)
   (let ((data-file (find file-exists?
                          (list "data.tar.xz" "data.tar.gz"
-                               "data.tar.bz2"))))
+                               "data.tar.bz2")))
+        (control-file (find file-exists?
+                            (list "control.tar.xz" "control.tar.gz"
+                                  "control.tar.bz2"))))
     (invoke "tar" "xvf" data-file)
-    (invoke "rm" "-rfv" "control.tar.gz"
-            data-file
-            deb-file
-            "debian-binary")))
+    (invoke "rm" "-rfv" control-file data-file deb-file "debian-binary")))
 
 (define* (binary-unpack #:key source #:allow-other-keys)
   (let* ((files (filter (lambda (f)
