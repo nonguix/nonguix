@@ -527,20 +527,20 @@ Release (ESR) version.")
 
 ;; Update this id with every firefox update to its release date.
 ;; It's used for cache validation and therefore can lead to strange bugs.
-(define %firefox-build-id "20261208033824")
+(define %firefox-build-id "20261215003857")
 
 (define-public firefox
   (package
     (inherit firefox-esr)
     (name "firefox")
-    (version "162.0")
+    (version "162.0.1")
     (source
      (origin
        (method url-fetch)
        (uri (string-append "https://archive.mozilla.org/pub/firefox/releases/"
                            version "/source/firefox-" version ".source.tar.xz"))
        (sha256
-        (base32 "0dfnfhq6r4ndws3k6q1rgw50zlci5d5cgwmdlwsxy5wm404sllx1"))
+        (base32 "0vy712hqicyxsmawwcahnrcskz9rjxvxa8xkn8dxspmhmm1xvl3z"))
        (patches
         (nongnu-patches
          "firefox-add-store-to-rdd-allowlist.patch"
