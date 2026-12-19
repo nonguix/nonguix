@@ -217,7 +217,6 @@ on hardware which requires nonfree software to function."))))
 (define-linux linux-6.18 linux-libre-6.18)
 (define-linux linux-6.12 linux-libre-6.12)
 (define-linux linux-6.6  linux-libre-6.6)
-(define-linux linux-6.1  linux-libre-6.1)
 
 
 ;;;
