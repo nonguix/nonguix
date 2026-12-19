@@ -214,7 +214,6 @@ on hardware which requires nonfree software to function."))))
            #'(define-deprecated-package name "linux" linux-lts))))))
 
 (define-linux linux-7.3  linux-libre-7.3)
-(define-linux linux-7.2  linux-libre-7.2)
 (define-linux linux-6.18 linux-libre-6.18)
 (define-linux linux-6.12 linux-libre-6.12)
 (define-linux linux-6.6  linux-libre-6.6)
