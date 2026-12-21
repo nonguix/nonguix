@@ -10,8 +10,10 @@
 (define-module (nongnu system install)
   #:use-module (guix channels)
   #:use-module (guix gexp)
+  #:use-module (guix packages)
   #:use-module (guix utils)
   #:use-module (nonguix channels)
+  #:use-module (guix scripts pull)
   #:use-module (gnu system)
   #:use-module (gnu system install)
   #:use-module (gnu system locale)
@@ -27,6 +29,20 @@
   #:use-module (gnu packages zile)
   #:use-module (nongnu packages linux)
   #:export (installation-os-nonfree))
+
+(define installation-os-guix-package
+  (let ((channels
+         (or (and=> (getenv "INSTALLATION_OS_CHANNELS")
+                    (lambda (file)
+                      (channel-list `((channel-file . ,file)))))
+             (append %default-channels
+                     %nonguix-channels))))
+    (package
+      ;; NOTE: Building `guix-for-channels' takes a long time, use it for the
+      ;; installation image only.
+      (inherit (guix-for-channels channels))
+      ;; These dependencies are required by the installer.
+      (propagated-inputs (package-propagated-inputs guix)))))
 
 (define installation-os-base
   (make-installation-os
@@ -65,16 +81,10 @@
                             texinfo
                             guile-3.0)
                       %default-locale-libcs)))
-             (modify-services (operating-system-user-services installation-os-base)
+             (modify-services
+                 (parameterize ((current-guix-package installation-os-guix-package))
+                   (operating-system-user-services installation-os-base))
                (delete (@@ (gnu system install) configuration-template-service-type))
-               (delete gc-root-service-type)
-               (guix-service-type
-                config => (guix-configuration
-                            (inherit config)
-                            ;; NOTE: `guix-for-channels' is very slow, use it
-                            ;; for the installation image only.
-                            (guix (guix-for-channels
-                                   (append %default-channels
-                                           %nonguix-channels))))))))))
+               (delete gc-root-service-type))))))
 
 installation-os-nonfree
