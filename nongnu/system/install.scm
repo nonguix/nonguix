@@ -9,14 +9,19 @@
 
 (define-module (nongnu system install)
   #:use-module (guix channels)
+  #:use-module (guix gexp)
   #:use-module (guix utils)
   #:use-module (nonguix channels)
   #:use-module (gnu system)
   #:use-module (gnu system install)
+  #:use-module (gnu system locale)
   #:use-module (gnu services)
   #:use-module (gnu services base)
+  #:use-module (gnu packages base)
   #:use-module (gnu packages curl)
+  #:use-module (gnu packages guile)
   #:use-module (gnu packages package-management)
+  #:use-module (gnu packages texinfo)
   #:use-module (gnu packages version-control)
   #:use-module (gnu packages vim)
   #:use-module (gnu packages zile)
@@ -46,8 +51,23 @@
                        (authorized-keys %nonguix-keys)
                        ;; NOTE: `cache-cdn' is experimental, for now use it by
                        ;; default for the installation image only.
-                       (substitute-urls (list "https://cache-cdn.guix.moe")))))
+                       (substitute-urls (list "https://cache-cdn.guix.moe"))))
+
+                   ;; Modified from `%installation-services', with our own
+                   ;; examples.
+                   (simple-service 'configuration-template etc-service-type
+                     `(("configuration" ,(local-file "examples" #:recursive? #t))))
+
+                   (service gc-root-service-type
+                     (append
+                      (list (load "examples/bare-bones.tmpl")
+                            (libc-utf8-locales-for-target)
+                            texinfo
+                            guile-3.0)
+                      %default-locale-libcs)))
              (modify-services (operating-system-user-services installation-os-base)
+               (delete (@@ (gnu system install) configuration-template-service-type))
+               (delete gc-root-service-type)
                (guix-service-type
                 config => (guix-configuration
                             (inherit config)
