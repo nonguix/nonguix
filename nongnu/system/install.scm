@@ -9,6 +9,7 @@
 
 (define-module (nongnu system install)
   #:use-module (guix channels)
+  #:use-module (guix utils)
   #:use-module (nonguix channels)
   #:use-module (gnu system)
   #:use-module (gnu system install)
@@ -22,16 +23,22 @@
   #:use-module (nongnu packages linux)
   #:export (installation-os-nonfree))
 
+(define installation-os-base
+  (make-installation-os
+   ;; Adapted from `etc/teams/release/artifacts-manifest.scm' usage.
+   ;; TODO: Support specifying system via environment variable.
+   #:efi-only? (target-aarch64?)))
+
 (define installation-os-nonfree
   (operating-system
-    (inherit installation-os)
+    (inherit installation-os-base)
     (kernel linux)
     (firmware
      (append (list linux-firmware)
-             (operating-system-firmware installation-os)))
+             (operating-system-firmware installation-os-base)))
     (packages
      (append (list curl git neovim zile)
-             (operating-system-packages installation-os)))
+             (operating-system-packages installation-os-base)))
     (services
      (append (list (simple-service 'nonguix-setup guix-service-type
                      (guix-extension
@@ -40,7 +47,7 @@
                        ;; NOTE: `cache-cdn' is experimental, for now use it by
                        ;; default for the installation image only.
                        (substitute-urls (list "https://cache-cdn.guix.moe")))))
-             (modify-services (operating-system-user-services installation-os)
+             (modify-services (operating-system-user-services installation-os-base)
                (guix-service-type
                 config => (guix-configuration
                             (inherit config)
