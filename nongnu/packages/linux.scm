@@ -367,14 +367,14 @@ stable, responsive and smooth desktop experience.")))
 (define-public linux-firmware
   (package
     (name "linux-firmware")
-    (version "20261124")
+    (version "20261224")
     (source (origin
               (method url-fetch)
               (uri (string-append "mirror://kernel.org/linux/kernel/firmware/"
                                   "linux-firmware-" version ".tar.xz"))
               (sha256
                (base32
-                "0m5al47fgw9zhm3zl7qjqkvnckcnq0jvn3mw9fzmapq0ac1f3arc"))))
+                "032h6zgaq051l3diz0q9xf9hb626yp6d55ma3s630y1wln8kjzn8"))))
     (build-system gnu-build-system)
     (arguments
      (list #:tests? #f
